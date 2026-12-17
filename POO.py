@@ -114,27 +114,11 @@ class Pedido:
         if not encontrado:
             print("Produto não encontrado!")
 
-# Criando produtos
-mouse = Produto("Mouse", 80, 10)
-teclado = Produto("Teclado", 150, 5)
-
-# Criando pedido
-pedido = Pedido("João")
-
-# Adicionando os produtos
-pedido.adicionar_produto(mouse, 2)
-pedido.adicionar_produto(teclado, 1)
-
-# Alterado o preço do mouse
-mouse.preco = 100
-
-# Alterando a quantidade do mouse
-pedido.alterar_quantidade(mouse, 3)
-
-# Removendo o teclado do pedido
-pedido.remover_produto(teclado)
-
-# Consultando o total do pedido e o estoque dos produtos
-print(pedido.total)
-print(mouse.estoque)
-print(teclado.estoque)
+    def exibir_resumo(self):
+        print(f"===== RESUMO DO PEDIDO =====\nCliente: {self.cliente}\n")
+        for item in self._produtos:
+            subtotal = item[1] * item[2]
+            print(
+                f"Produto: {item[0].nome}\nQuantidade: {item[1]}\nPreço unitário: R${item[2]:.2f}\n"
+                f"Subtotal: R${subtotal:.2f}\n")
+        print(f"Total do pedido: R${self.total:.2f}")
