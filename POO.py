@@ -44,11 +44,15 @@ class Pedido:
     def __init__(self, cliente):
         self.cliente = cliente
         self._produtos = []
-        self._total = 0
 
     @property
     def total(self):
-        return self._total
+        total = 0
+
+        for item in self._produtos:
+            res = item[1] * item[2]
+            total += res
+        return total
 
     def adicionar_produto(self, produto, quantidade):
         encontrado = False
@@ -101,7 +105,7 @@ class Pedido:
                         produto.estoque -= diferenca
                         self._produtos[indice] = (item[0], nova_quantidade, item[2])
 
-                if diferenca < 0:
+                elif diferenca < 0:
                     produto.estoque += abs(diferenca)
                     self._produtos[indice] = (item[0], nova_quantidade, item[2])
                     
@@ -110,14 +114,6 @@ class Pedido:
         if not encontrado:
             print("Produto não encontrado!")
 
-    def calcular_total(self):
-        self._total = 0
-
-        for item in self._produtos:
-            res = item[2] * item[1]
-            self._total += res
-        return self._total
-
 # Criando produtos
 mouse = Produto("Mouse", 80, 10)
 teclado = Produto("Teclado", 150, 5)
@@ -125,60 +121,20 @@ teclado = Produto("Teclado", 150, 5)
 # Criando pedido
 pedido = Pedido("João")
 
-# 1. Adicionando produtos
-pedido.adicionar_produto(mouse, 3)
-pedido.adicionar_produto(teclado, 2)
-
-print("\n--- TESTE 1: ADIÇÃO ---")
-print("Estoque do mouse:", mouse.estoque)       # Esperado: 7
-print("Estoque do teclado:", teclado.estoque)   # Esperado: 3
-
-# 2. Adicionando mais unidades do mesmo produto
+# Adicionando os produtos
 pedido.adicionar_produto(mouse, 2)
+pedido.adicionar_produto(teclado, 1)
 
-print("\n--- TESTE 2: ADIÇÃO DO MESMO PRODUTO ---")
-print("Quantidade de produtos no pedido:", len(pedido._produtos))  # Esperado: 2
-print("Quantidade de mouse:", pedido._produtos[0][1])               # Esperado: 5
-
-# 3. Alterando quantidade
-pedido.alterar_quantidade(mouse, 4)
-
-print("\n--- TESTE 3: ALTERAÇÃO ---")
-print("Quantidade de mouse:", pedido._produtos[0][1])  # Esperado: 4
-print("Estoque do mouse:", mouse.estoque)                # Esperado: 6
-
-# 4. Removendo produto
-pedido.remover_produto(teclado)
-
-print("\n--- TESTE 4: REMOÇÃO ---")
-print("Estoque do teclado:", teclado.estoque)  # Esperado: 5
-print("Produtos no pedido:", len(pedido._produtos))  # Esperado: 1
-
-# 5. Testando preço histórico
+# Alterado o preço do mouse
 mouse.preco = 100
 
-print("\n--- TESTE 5: PREÇO HISTÓRICO ---")
-print("Preço atual do mouse:", mouse.preco)  # Esperado: 100
-print("Preço registrado no pedido:", pedido._produtos[0][2])  # Esperado: 80
+# Alterando a quantidade do mouse
+pedido.alterar_quantidade(mouse, 3)
 
-# 6. Calculando total
-print("\n--- TESTE 6: TOTAL ---")
-print("Total do pedido:", pedido.calcular_total())  # Esperado: 320
+# Removendo o teclado do pedido
+pedido.remover_produto(teclado)
 
-# 7. Testando validações
-print("\n--- TESTE 7: VALIDAÇÕES ---")
-
-try:
-    pedido.adicionar_produto(mouse, 0)
-except ValueError as erro:
-    print("Adição inválida capturada:", erro)
-
-try:
-    pedido.alterar_quantidade(mouse, -2)
-except ValueError as erro:
-    print("Alteração inválida capturada:", erro)
-
-try:
-    pedido.adicionar_produto(mouse, 100)
-except ValueError as erro:
-    print("Estoque insuficiente capturado:", erro)
+# Consultando o total do pedido e o estoque dos produtos
+print(pedido.total)
+print(mouse.estoque)
+print(teclado.estoque)
