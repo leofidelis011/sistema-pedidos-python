@@ -1,4 +1,5 @@
-from POO import Produto, Pedido
+from exercicios.encapsulamento.produto import Produto
+from exercicios.encapsulamento.pedido import Pedido
 
 mouse = Produto("Mouse", 80, 10)
 teclado = Produto("Teclado", 150, 5)

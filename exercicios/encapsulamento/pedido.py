@@ -1,44 +1,4 @@
-class Produto:
-    def __init__(self, nome, preco, estoque):
-        self.nome = nome
-        self.preco = preco
-        self.estoque = estoque
-
-    @property
-    def preco(self):
-        return self._preco
-
-    @preco.setter
-    def preco(self, novo_preco):
-        if novo_preco < 0:
-            raise ValueError("Preço negativo!")
-
-        self._preco = novo_preco
-
-    @property
-    def estoque(self):
-        return self._estoque
-
-    @estoque.setter
-    def estoque(self, novo_estoque):
-        if novo_estoque < 0:
-            raise ValueError("Estoque negativo!")
-
-        self._estoque = novo_estoque
-
-    def adicionar_estoque(self, quantidade):
-        if quantidade <= 0:
-            print("Quantidade negativa ou zerada!")
-
-        else:
-            self.estoque += quantidade
-
-    def remover_estoque(self, quantidade):
-        if quantidade <= 0 or self.estoque < quantidade:
-            print("Estoque negativo ou zerado!")
-
-        else:
-            self.estoque -= quantidade
+from exercicios.encapsulamento.produto import Produto
 
 class Pedido:
     def __init__(self, cliente):
