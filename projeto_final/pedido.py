@@ -4,7 +4,16 @@ class Pedido:
         self.produtos = []
 
     def adicionar_produto(self, produto, quantidade):
-        self.produtos.append([produto, quantidade])
+        encontrado = False
+
+        for item in self.produtos:
+            if produto is item[0]:
+                encontrado = True
+                item[1] += quantidade
+                break
+
+        if not encontrado:
+            self.produtos.append([produto, quantidade])
 
     def calcular_total(self):
         total = 0
