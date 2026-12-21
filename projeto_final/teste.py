@@ -1,13 +1,9 @@
-from projeto_final.projeto import Produto
+from projeto_final.produto import Produto
+from projeto_final.cliente import Cliente
 
-produto = Produto("Mouse Logitech", 80, 10)
+cliente = Cliente("Felipe Augusto", "11997452038", "felipegustiv@mail")
 
-try:
-    produto.adicionar_estoque(0)
-except ValueError as erro:
-    print(erro)
+cliente.exibir_dados()
 
-try:
-    produto.remover_estoque(20)
-except ValueError as erro:
-    print(erro)
+cliente.atualizar_dados(novo_nome="Glauber Ferreira", novo_telefone="11409269573", novo_email="glauber269@mail")
+cliente.exibir_dados()
