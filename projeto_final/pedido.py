@@ -6,6 +6,9 @@ class Pedido:
     def adicionar_produto(self, produto, quantidade):
         encontrado = False
 
+        if not isinstance(quantidade, int) or quantidade <= 0:
+            raise ValueError("Quantidade inválida!")        
+            
         for item in self.produtos:
             if produto is item[0]:
                 encontrado = True

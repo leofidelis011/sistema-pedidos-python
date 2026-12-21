@@ -8,8 +8,17 @@ mouse = Produto("Mouse", 80, 20)
 cliente = Cliente("Felipe", "11999999999", "felipe@email.com")
 pedido = Pedido(cliente)
 
-pedido.adicionar_produto(mouse, 3)
-pedido.remover_produto(mouse)
+try:
+    pedido.adicionar_produto(mouse, -2)
+except ValueError as erro:
+    print(erro)
 
-print(mouse.estoque)
-print(pedido.produtos)
+try:
+    pedido.adicionar_produto(pedido, 0)
+except ValueError as erro:
+    print(erro)
+
+try:
+    pedido.adicionar_produto(mouse, 2.5)
+except ValueError as erro:
+    print(erro)
