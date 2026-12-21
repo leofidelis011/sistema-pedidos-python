@@ -1,3 +1,6 @@
+
+from projeto_final.produto import Produto
+
 class Pedido:
     def __init__(self, cliente):
         self.cliente = cliente 
@@ -6,7 +9,10 @@ class Pedido:
     def adicionar_produto(self, produto, quantidade):
         encontrado = False
 
-        if not isinstance(quantidade, int) or quantidade <= 0:
+        if not isinstance(produto, Produto):
+            raise TypeError("O produto precisa ser um objeto da classe Produto!")
+
+        if type(quantidade) is not int or quantidade <= 0:
             raise ValueError("Quantidade inválida!")        
             
         for item in self.produtos:

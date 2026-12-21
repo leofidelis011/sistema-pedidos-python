@@ -9,12 +9,12 @@ cliente = Cliente("Felipe", "11999999999", "felipe@email.com")
 pedido = Pedido(cliente)
 
 try:
-    pedido.adicionar_produto(mouse, -2)
-except ValueError as erro:
+    pedido.adicionar_produto("Mouse", 2)
+except TypeError as erro:
     print(erro)
 
 try:
-    pedido.adicionar_produto(pedido, 0)
+    pedido.adicionar_produto(mouse, 2)
 except ValueError as erro:
     print(erro)
 
@@ -22,3 +22,10 @@ try:
     pedido.adicionar_produto(mouse, 2.5)
 except ValueError as erro:
     print(erro)
+
+try:
+    pedido.adicionar_produto(mouse, True)
+except ValueError as erro:
+    print(erro)
+
+print(pedido.produtos)
