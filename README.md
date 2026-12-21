@@ -2,34 +2,43 @@
 
 Este é um repositório de **estudos**, não um projeto pronto. Aqui pratico Python com foco em Programação Orientada a Objetos (POO), e o código evolui conforme avanço no aprendizado.
 
-Como exemplo, uso um sistema de pedidos simples, com produtos, estoque e pedidos.
+## Estrutura
 
-## Objetivos
-
-- Desenvolver a lógica de programação
-- Compreender os principais conceitos de POO
-- Praticar a organização e estruturação de código
-- Desenvolver familiaridade com Git e GitHub
+- `exercicios/`: exercícios por assunto (encapsulamento, herança, classes abstratas, métodos especiais)
+- `projeto_final/`: sistema de pedidos (clientes, produtos, estoque e pedidos), que reúne o que aprendi
 
 ## Conteúdos estudados
 
-- Classes e objetos
-- Construtores (`__init__`)
-- Métodos e atributos
-- Encapsulamento
-- Properties e setters
+- Classes e objetos, construtores (`__init__`)
+- Encapsulamento, properties e setters
 - Composição entre classes
-- Listas e tuplas
+- Herança
+- Classes abstratas
+- Métodos especiais (`__str__`)
 - Validação de dados e exceções
-- Cálculo do total do pedido
+
+## Objetivo do projeto final
+
+Desenvolver um sistema de pedidos em Python para praticar os conceitos de Programação Orientada a Objetos, organização de módulos, validação de dados e manipulação de estoque.
+
+## Status do projeto final
+
+- [x] Classes `Cliente`, `Produto` e `Pedido`
+- [x] Cálculo do total do pedido
+- [x] Processamento do pedido com baixa de estoque
+- [ ] CRUD
+- [ ] Integração com banco de dados (PostgreSQL)
+- [ ] Mais validações e tratamento de erros
 
 ## Tecnologias e ferramentas
 
 - Python
-- Git
-- GitHub
+- Git e GitHub
 - VS Code
+- PostgreSQL (planejado)
 
 ## Como executar
 
-    python POO.py
+Na pasta raiz do repositório:
+
+    python -m projeto_final.teste
