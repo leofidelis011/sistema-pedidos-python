@@ -14,3 +14,11 @@ class Pedido:
             total += subtotal
 
         return f"Total: R${total:.2f}"
+
+    def processar_pagamento(self):
+        for item in self.produtos:
+            if item[0].estoque < item[1]:
+                raise ValueError("Estoque insuficiente!")
+
+        for item in self.produtos:
+            item[0].remover_estoque(item[1])

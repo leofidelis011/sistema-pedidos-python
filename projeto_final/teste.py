@@ -13,8 +13,7 @@ pedido1 = Pedido(cliente1)
 pedido1.adicionar_produto(mouse, 2)
 pedido1.adicionar_produto(notebook, 1)
 
-for item in pedido1.produtos:
-    print(f"Produto: {item[0].nome}")
-    print(f"Quantidade: {item[1]}")
+pedido1.processar_pagamento()
 
-print(pedido1.calcular_total())
+print(f"Estoque do mouse: {mouse.estoque}")
+print(f"Estoque do notebook: {notebook.estoque}")
