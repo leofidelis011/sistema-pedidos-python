@@ -16,3 +16,5 @@ pedido1.adicionar_produto(notebook, 1)
 for item in pedido1.produtos:
     print(f"Produto: {item[0].nome}")
     print(f"Quantidade: {item[1]}")
+
+print(pedido1.calcular_total())
