@@ -3,29 +3,13 @@ from projeto_final.produto import Produto
 from projeto_final.cliente import Cliente
 from projeto_final.pedido import Pedido
 
-mouse = Produto("Mouse", 80, 20)
 
-cliente = Cliente("Felipe", "11999999999", "felipe@email.com")
-pedido = Pedido(cliente)
+def teste_adicionar_produto():
+    mouse = Produto("Logitech A02", 80, 10)
+    cliente1 = Cliente("André Mendes", "11999999999", "andrm3ndes@mail")
+    pedido1 = Pedido(cliente1)
 
-try:
-    pedido.adicionar_produto("Mouse", 2)
-except TypeError as erro:
-    print(erro)
+    pedido1.adicionar_produto(mouse, 2)
 
-try:
-    pedido.adicionar_produto(mouse, 2)
-except ValueError as erro:
-    print(erro)
-
-try:
-    pedido.adicionar_produto(mouse, 2.5)
-except ValueError as erro:
-    print(erro)
-
-try:
-    pedido.adicionar_produto(mouse, True)
-except ValueError as erro:
-    print(erro)
-
-print(pedido.produtos)
+    assert pedido1.produtos[0][1] == 2 
+    assert pedido1.produtos[0][0] is mouse
