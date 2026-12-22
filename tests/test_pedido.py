@@ -88,7 +88,7 @@ def test_remover_produto():
     pedido1.remover_produto(mouse)
 
     assert len(pedido1.produtos) == 0
-    assert mouse.estoque == 12
+    assert mouse.estoque == 10
 
 def test_remover_produto_inexistente():
     mouse = Produto("Logitech A02", 80, 10)

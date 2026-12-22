@@ -47,9 +47,8 @@ class Pedido:
         for item in self.produtos:
             if produto is item[0]:
                 encontrado = True
-                item[0].adicionar_estoque(item[1])
                 self.produtos.remove(item)
                 break
 
         if not encontrado:
-            raise ValueError ("Produto não encontrado")
+            raise ValueError("Produto não encontrado")
