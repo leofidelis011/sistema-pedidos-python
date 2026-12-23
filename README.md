@@ -18,6 +18,7 @@ Este é um repositório de **estudos**, não um projeto pronto. Aqui pratico Pyt
 - Métodos especiais (`__str__`)
 - Validação de dados e exceções
 - Testes unitários com pytest
+- Testes de integração (em andamento)
 
 ## Objetivo do projeto final
 
@@ -27,11 +28,12 @@ Desenvolver um sistema de pedidos em Python para praticar os conceitos de Progra
 
 - [x] Classes `Cliente`, `Produto` e `Pedido`
 - [x] Adição, atualização de quantidade e remoção de produtos no pedido
-- [x] Validação de tipo do produto e da quantidade
+- [x] Validação de tipo e quantidade dos produtos do pedido
+- [x] Validação de preço e estoque do produto
 - [x] Cálculo do total do pedido
 - [x] Processamento do pedido com baixa de estoque
-- [x] Testes unitários da classe `Pedido`
-- [ ] Testes das classes `Produto` e `Cliente`
+- [x] Testes unitários das classes `Produto`, `Cliente` e `Pedido`
+- [ ] Testes de integração (em andamento)
 - [ ] CRUD
 - [ ] Integração com banco de dados (PostgreSQL)
 - [ ] Mais validações e tratamento de erros
