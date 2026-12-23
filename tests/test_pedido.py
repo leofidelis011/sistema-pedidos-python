@@ -119,3 +119,23 @@ def test_processar_pagamento_estoque_insuficiente_multiplos_produtos():
 
     assert mouse.estoque == 10
     assert teclado.estoque == 5
+
+def test_adicionar_produto_quantidade_zero():
+    mouse = Produto("Logitech A02", 80, 10)
+
+    cliente1 = Cliente("Manuela Bianchi", "11999934599", "manub1anchs@mail")
+    pedido1 = Pedido(cliente1)
+
+    with pytest.raises(ValueError):
+        pedido1.adicionar_produto(mouse, 0)
+    assert mouse.estoque == 10
+
+def test_adicionar_produto_quantidade_decimal():
+    mouse = Produto("Logitech A02", 80, 10)
+
+    cliente1 = Cliente("Manuela Bianchi", "11999934599", "manub1anchs@mail")
+    pedido1 = Pedido(cliente1)
+
+    with pytest.raises(ValueError):
+        pedido1.adicionar_produto(mouse, 2.5)
+    assert mouse.estoque == 10
