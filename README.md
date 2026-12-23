@@ -1,54 +1,118 @@
-# Estudos de POO com Python
+# Sistema de pedidos em Python
 
-Este é um repositório de **estudos**, não um projeto pronto. Aqui pratico Python com foco em Programação Orientada a Objetos (POO), e o código evolui conforme avanço no aprendizado.
+Este repositório é um projeto de estudos desenvolvido para praticar **Programação Orientada a Objetos (POO) com Python**. O sistema de pedidos é um exemplo prático para aplicar os conceitos aprendidos; não é uma aplicação pronta para uso em produção.
 
-## Estrutura
+## Funcionalidades implementadas
 
-- `exercicios/`: exercícios por assunto (encapsulamento, herança, classes abstratas, métodos especiais)
-- `projeto_final/`: sistema de pedidos (clientes, produtos, estoque e pedidos), que reúne o que aprendi
-- `tests/`: testes automatizados do projeto final, com pytest
+### Cliente
+- Criação de objetos `Cliente` com nome, telefone e e-mail.
+- Exibição dos dados do cliente.
+- Atualização dos dados cadastrais.
 
-## Conteúdos estudados
+### Produto
+- Cadastro de produtos com nome, preço e estoque.
+- Validação para impedir preços iguais ou menores que zero.
+- Validação para impedir estoque negativo.
+- Adição e remoção de unidades do estoque, com validação das quantidades.
 
-- Classes e objetos, construtores (`__init__`)
-- Encapsulamento, properties e setters
-- Composição entre classes
-- Herança
-- Classes abstratas
-- Métodos especiais (`__str__`)
-- Validação de dados e exceções
-- Testes unitários com pytest
-- Testes de integração (em andamento)
+### Pedido
+- Associação de um pedido a um cliente.
+- Adição e remoção de produtos.
+- Soma das quantidades quando o mesmo produto é adicionado novamente.
+- Validação do tipo do produto e da quantidade informada.
+- Cálculo do valor total do pedido.
+- Verificação do estoque antes de realizar a baixa das quantidades.
 
-## Objetivo do projeto final
+> **Observação:** o método `processar_pagamento()` ainda não realiza uma cobrança ou integração com um serviço de pagamento. Atualmente, ele verifica se há estoque suficiente para todos os itens e, se houver, dá baixa nas quantidades.
 
-Desenvolver um sistema de pedidos em Python para praticar os conceitos de Programação Orientada a Objetos, organização de módulos, validação de dados e manipulação de estoque.
+## Estrutura do projeto
 
-## Status do projeto final
+```text
+sistema-pedidos-python/
+├── exercicios/             # Exercícios práticos de POO
+├── projeto_final/
+│   ├── cliente.py          # Classe Cliente
+│   ├── pedido.py           # Classe Pedido
+│   ├── produto.py          # Classe Produto
+│   └── teste.py
+├── tests/
+│   ├── test_cliente.py     # Testes da classe Cliente
+│   ├── test_pedido.py      # Testes da classe Pedido
+│   ├── test_produto.py     # Testes da classe Produto
+│   └── test_integracao.py  # Testes dos fluxos entre as classes
+├── .gitignore
+└── README.md
+```
 
-- [x] Classes `Cliente`, `Produto` e `Pedido`
-- [x] Adição, atualização de quantidade e remoção de produtos no pedido
-- [x] Validação de tipo e quantidade dos produtos do pedido
-- [x] Validação de preço e estoque do produto
-- [x] Cálculo do total do pedido
-- [x] Processamento do pedido com baixa de estoque
-- [x] Testes unitários das classes `Produto`, `Cliente` e `Pedido`
-- [ ] Testes de integração (em andamento)
-- [ ] CRUD
-- [ ] Integração com banco de dados (PostgreSQL)
-- [ ] Mais validações e tratamento de erros
+## Conceitos e ferramentas praticados
 
-## Tecnologias e ferramentas
+- Classes, objetos e construtores (`__init__`).
+- Encapsulamento com `@property` e setters.
+- Composição entre objetos.
+- Validação de dados e tratamento de exceções.
+- Manipulação de listas e objetos.
+- Testes automatizados com **pytest**: testes unitários e de integração.
+- Controle de versão com **Git e GitHub**.
 
-- Python
-- pytest
-- Git e GitHub
-- VS Code
-- PostgreSQL (planejado)
+## Testes automatizados
 
-## Como executar os testes
+O projeto possui **29 testes automatizados**, todos passando na última execução local:
 
-Instale o pytest e, na pasta raiz do repositório, rode:
+| Arquivo | Quantidade |
+|---|---:|
+| `test_cliente.py` | 3 |
+| `test_produto.py` | 11 |
+| `test_pedido.py` | 12 |
+| `test_integracao.py` | 3 |
+| **Total** | **29** |
 
-    pip install pytest
-    python -m pytest
+Os testes verificam tanto os comportamentos esperados quanto situações inválidas, como quantidades incorretas e estoque insuficiente.
+
+## Como executar
+
+### 1. Clone o repositório
+
+```bash
+git clone https://github.com/leofidelis011/sistema-pedidos-python.git
+cd sistema-pedidos-python
+```
+
+### 2. Crie e ative um ambiente virtual
+
+No Windows, usando PowerShell:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+No Windows, usando Prompt de Comando:
+
+```bat
+.venv\Scripts\activate.bat
+```
+
+No Linux ou macOS:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+```
+
+### 3. Instale o pytest
+
+```bash
+python -m pip install pytest
+```
+
+### 4. Execute os testes
+
+Na pasta raiz do projeto, rode:
+
+```bash
+python -m pytest
+```
+
+## Próximos passos
+
+Este projeto continua em desenvolvimento como parte dos meus estudos. Entre as possíveis próximas etapas estão ampliar as funcionalidades do sistema e estudar a persistência dos dados com PostgreSQL. Esses itens ainda não fazem parte da implementação atual.
