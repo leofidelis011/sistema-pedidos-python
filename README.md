@@ -1,118 +1,90 @@
-# Sistema de pedidos em Python
+# Estudos de POO com Python
 
-Este repositório é um projeto de estudos desenvolvido para praticar **Programação Orientada a Objetos (POO) com Python**. O sistema de pedidos é um exemplo prático para aplicar os conceitos aprendidos; não é uma aplicação pronta para uso em produção.
-
-## Funcionalidades implementadas
-
-### Cliente
-- Criação de objetos `Cliente` com nome, telefone e e-mail.
-- Exibição dos dados do cliente.
-- Atualização dos dados cadastrais.
-
-### Produto
-- Cadastro de produtos com nome, preço e estoque.
-- Validação para impedir preços iguais ou menores que zero.
-- Validação para impedir estoque negativo.
-- Adição e remoção de unidades do estoque, com validação das quantidades.
-
-### Pedido
-- Associação de um pedido a um cliente.
-- Adição e remoção de produtos.
-- Soma das quantidades quando o mesmo produto é adicionado novamente.
-- Validação do tipo do produto e da quantidade informada.
-- Cálculo do valor total do pedido.
-- Verificação do estoque antes de realizar a baixa das quantidades.
-
-> **Observação:** o método `processar_pagamento()` ainda não realiza uma cobrança ou integração com um serviço de pagamento. Atualmente, ele verifica se há estoque suficiente para todos os itens e, se houver, dá baixa nas quantidades.
+Este é um repositório de estudos, não um projeto pronto. Aqui pratico Python com foco em Programação Orientada a Objetos (POO), usando um sistema de pedidos como exemplo. O código evolui conforme avanço no aprendizado.
 
 ## Estrutura do projeto
 
 ```text
 sistema-pedidos-python/
-├── exercicios/             # Exercícios práticos de POO
-├── projeto_final/
-│   ├── cliente.py          # Classe Cliente
-│   ├── pedido.py           # Classe Pedido
-│   ├── produto.py          # Classe Produto
-│   └── teste.py
-├── tests/
-│   ├── test_cliente.py     # Testes da classe Cliente
-│   ├── test_pedido.py      # Testes da classe Pedido
-│   ├── test_produto.py     # Testes da classe Produto
-│   └── test_integracao.py  # Testes dos fluxos entre as classes
+├── exercicios/                # exercícios práticos de POO
+├── projeto_final/             # implementação do sistema de pedidos
+│   ├── cliente.py
+│   ├── pedido.py
+│   └── produto.py
+├── tests/                     # testes de cada classe e dos fluxos entre elas
+│   ├── test_cliente.py
+│   ├── test_integracao.py
+│   ├── test_pedido.py
+│   └── test_produto.py
 ├── .gitignore
 └── README.md
 ```
 
-## Conceitos e ferramentas praticados
+## Conteúdos estudados
 
-- Classes, objetos e construtores (`__init__`).
-- Encapsulamento com `@property` e setters.
-- Composição entre objetos.
-- Validação de dados e tratamento de exceções.
-- Manipulação de listas e objetos.
-- Testes automatizados com **pytest**: testes unitários e de integração.
-- Controle de versão com **Git e GitHub**.
+- Classes e objetos, construtores (`__init__`)
+- Encapsulamento, properties e setters
+- Composição entre classes
+- Herança e classes abstratas
+- Métodos especiais
+- Validação de dados e exceções
+- Testes automatizados com pytest
+- Cobertura de testes (Statement Coverage e Branch Coverage)
 
-## Testes automatizados
+## Funcionalidades implementadas
 
-O projeto possui **29 testes automatizados**, todos passando na última execução local:
+- Criação e atualização de dados de clientes
+- Cadastro de produtos com validação de preço e estoque
+- Adição e remoção de produtos em pedidos
+- Atualização da quantidade de um produto já incluído no pedido
+- Validação dos tipos e das quantidades informadas
+- Cálculo do valor total do pedido
+- Verificação de estoque antes de processar um pedido
+- Baixa do estoque após a validação de todos os produtos do pedido
 
-| Arquivo | Quantidade |
-|---|---:|
-| `test_cliente.py` | 3 |
-| `test_produto.py` | 11 |
-| `test_pedido.py` | 12 |
-| `test_integracao.py` | 3 |
-| **Total** | **29** |
+**Observação:** o método `processar_pagamento()` não realiza uma cobrança ou integração com serviço de pagamento. Ele verifica se há estoque suficiente para todos os itens e, se houver, efetua a baixa do estoque.
 
-Os testes verificam tanto os comportamentos esperados quanto situações inválidas, como quantidades incorretas e estoque insuficiente.
+## Testes
 
-## Como executar
+Os testes unitários e de integração verificam o comportamento das classes `Cliente`, `Produto` e `Pedido`, incluindo validações, situações de erro e fluxos completos de pedidos.
 
-### 1. Clone o repositório
+## Tecnologias e ferramentas
 
-```bash
-git clone https://github.com/leofidelis011/sistema-pedidos-python.git
-cd sistema-pedidos-python
-```
+- Python
+- pytest
+- pytest-cov
+- Git e GitHub
+- Visual Studio Code
+- PostgreSQL (planejado para uma etapa futura)
 
-### 2. Crie e ative um ambiente virtual
+## Como executar os testes
 
-No Windows, usando PowerShell:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-No Windows, usando Prompt de Comando:
-
-```bat
-.venv\Scripts\activate.bat
-```
-
-No Linux ou macOS:
+Na pasta raiz do repositório, instale as dependências:
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+python -m pip install pytest pytest-cov
 ```
 
-### 3. Instale o pytest
-
-```bash
-python -m pip install pytest
-```
-
-### 4. Execute os testes
-
-Na pasta raiz do projeto, rode:
+Execute todos os testes:
 
 ```bash
 python -m pytest
 ```
 
+Para gerar o relatório de cobertura de instruções:
+
+```bash
+python -m pytest --cov=projeto_final --cov-report=term-missing
+```
+
+Para incluir a cobertura de decisões (branches):
+
+```bash
+python -m pytest --cov=projeto_final --cov-branch --cov-report=term-missing
+```
+
 ## Próximos passos
 
-Este projeto continua em desenvolvimento como parte dos meus estudos. Entre as possíveis próximas etapas estão ampliar as funcionalidades do sistema e estudar a persistência dos dados com PostgreSQL. Esses itens ainda não fazem parte da implementação atual.
+- Implementar um CRUD
+- Persistir os dados com PostgreSQL
+- Ampliar as validações e o tratamento de erros
