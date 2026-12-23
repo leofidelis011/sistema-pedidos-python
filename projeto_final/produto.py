@@ -5,6 +5,16 @@ class Produto:
         self.estoque = estoque
 
     @property
+    def preco(self):
+        return self._preco
+
+    @preco.setter
+    def preco(self, novo_preco):
+        if novo_preco <= 0:
+            raise ValueError("O preço deve ser maior que zero!")
+        self._preco = novo_preco
+
+    @property
     def estoque(self):
         return self._estoque
 
