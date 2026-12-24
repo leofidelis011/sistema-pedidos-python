@@ -140,3 +140,13 @@ def test_adicionar_produto_quantidade_decimal():
     with pytest.raises(ValueError):
         pedido1.adicionar_produto(mouse, 2.5)
     assert mouse.estoque == 10
+
+def test_total_com_centavos():
+
+    mouse = Produto("Logitech A02", 0.10, 10)
+    cliente1 = Cliente("Manuela Bianchi", "11999934599", "manub1anchs@mail")
+    pedido1 = Pedido(cliente1)
+
+    pedido1.adicionar_produto(mouse, 3)
+
+    assert pedido1.calcular_total() == Decimal("0.30")
