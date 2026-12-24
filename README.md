@@ -32,6 +32,7 @@ sistema-pedidos-python/
 - Validação de dados e tratamento de exceções
 - Precisão numérica com `Decimal` (diferença para `float`)
 - Testes automatizados com `pytest`
+- Parametrização de testes com `@pytest.mark.parametrize`
 - Cobertura de testes: Statement Coverage e Branch Coverage
 
 ## Funcionalidades implementadas

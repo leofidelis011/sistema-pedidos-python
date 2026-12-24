@@ -51,17 +51,8 @@ def test_produto_estoque_inicial_negativo():
     with pytest.raises(ValueError):
         mouse = Produto("Logitech A02", 80, -5)
 
-def test_produto_preco_negativo():
-    
-    with pytest.raises(ValueError):
-        mouse = Produto("Logitech A02", -80, 10)
-
-def test_produto_preco_zero():
-
-    with pytest.raises(ValueError):
-        mouse = Produto("Logitech A02", 0, 10)
-
-def test_alterar_preco_negativo():
+def test_alterar_preco_negativo(): #Não removi esse teste, pois ele verifica o setter, os que estão na lista 
+                                   #"casos" vão testar a validação DURANTE a criação do produto e não uma alteração posterior, que é o caso do setter.
 
     with pytest.raises(ValueError):
         mouse = Produto("Logitech A02", 80, 10)
@@ -78,22 +69,16 @@ def test_alterar_estoque_negativo():
 
     assert mouse.estoque == 10
 
-def test_preco_infinito():
+casos = [
+    ("abc", "Apenas números!"),
+    (float("nan"), "O preço deve ser finito!"),
+    (float("inf"), "O preço deve ser finito!"),
+    (float("-inf"), "O preço deve ser finito!"),
+    (-10, "O preço deve ser maior que zero!"),
+    (0, "O preço deve ser maior que zero!")
+]
 
-    with pytest.raises(ValueError):
-        mouse = Produto("Logitech A02", float("inf"), 10)
-
-def test_preco_infinito_negativo():
-
-    with pytest.raises(ValueError):
-        mouse = Produto("Logitech A02", float("-inf"), 10)
-
-def test_preco_nan():
-
-    with pytest.raises(ValueError):
-        mouse = Produto("Logitech A02", float("nan"), 10)
-
-def test_preco_string():
-
-    with pytest.raises(ValueError):
-        mouse = Produto("Logitech A02", "abc", 10)
+@pytest.mark.parametrize("preco, mensagem", casos)
+def test_precos_invalidos(preco, mensagem):
+    with pytest.raises(ValueError, match=mensagem):
+        Produto("Logitech A02", preco, 10)
