@@ -13,7 +13,7 @@ def test_fluxo_completo_pedido():
     pedido1 = Pedido(cliente1)
     pedido1.adicionar_produto(mouse, 2)
 
-    assert pedido1.calcular_total() == "Total: R$160.00"
+    assert pedido1.calcular_total() == 160
 
     pedido1.processar_pagamento()
 
@@ -31,7 +31,7 @@ def test_fluxo_completo_multiplos_produtos():
     pedido.adicionar_produto(mouse, 2)
     pedido.adicionar_produto(teclado, 1)
 
-    assert pedido.calcular_total() == "Total: R$310.00"
+    assert pedido.calcular_total() == 310
 
     pedido.processar_pagamento()
 

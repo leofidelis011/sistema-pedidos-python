@@ -31,7 +31,7 @@ class Pedido:
             subtotal = item[0].preco * item[1]
             total += subtotal
 
-        return f"Total: R${total:.2f}"
+        return total
 
     def processar_pagamento(self):
         for item in self.produtos:
