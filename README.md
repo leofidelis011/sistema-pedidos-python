@@ -1,17 +1,19 @@
 # Estudos de POO com Python
 
-Este é um repositório de estudos, não um projeto pronto. Aqui pratico Python com foco em Programação Orientada a Objetos (POO), usando um sistema de pedidos como exemplo. O código evolui conforme avanço no aprendizado.
+Este repositório reúne exercícios e um projeto prático desenvolvidos durante meus estudos de Python, com foco em Programação Orientada a Objetos (POO), organização de código, validação de dados e testes automatizados.
+
+O sistema de pedidos é um projeto didático para aplicar os conceitos estudados. Não é uma aplicação comercial nem está pronto para uso em produção. O código evolui conforme avanço nos estudos.
 
 ## Estrutura do projeto
 
 ```text
 sistema-pedidos-python/
-├── exercicios/                # exercícios práticos de POO
-├── projeto_final/             # implementação do sistema de pedidos
+├── exercicios/                 # exercícios práticos de Python e POO
+├── projeto_final/              # classes do sistema de pedidos
 │   ├── cliente.py
 │   ├── pedido.py
 │   └── produto.py
-├── tests/                     # testes de cada classe e dos fluxos entre elas
+├── tests/                      # testes unitários e de integração
 │   ├── test_cliente.py
 │   ├── test_integracao.py
 │   ├── test_pedido.py
@@ -20,71 +22,84 @@ sistema-pedidos-python/
 └── README.md
 ```
 
-## Conteúdos estudados
+## Conceitos estudados
 
-- Classes e objetos, construtores (`__init__`)
-- Encapsulamento, properties e setters
+- Classes, objetos e construtores (`__init__`)
+- Encapsulamento com atributos, `@property` e setters
 - Composição entre classes
 - Herança e classes abstratas
 - Métodos especiais
-- Validação de dados e exceções
-- Testes automatizados com pytest
-- Cobertura de testes (Statement Coverage e Branch Coverage)
+- Validação de dados e tratamento de exceções
+- Precisão numérica com `Decimal` (diferença para `float`)
+- Testes automatizados com `pytest`
+- Cobertura de testes: Statement Coverage e Branch Coverage
 
 ## Funcionalidades implementadas
 
-- Criação e atualização de dados de clientes
-- Cadastro de produtos com validação de preço e estoque
-- Adição e remoção de produtos em pedidos
-- Atualização da quantidade de um produto já incluído no pedido
-- Validação dos tipos e das quantidades informadas
-- Cálculo do valor total do pedido
-- Verificação de estoque antes de processar um pedido
-- Baixa do estoque após a validação de todos os produtos do pedido
+- Criação e atualização de clientes
+- Criação de produtos com validação de preço e estoque
+- Adição de produtos a um pedido
+- Soma das quantidades quando o mesmo produto é adicionado novamente ao pedido
+- Remoção de produtos do pedido
+- Validação do tipo de produto e da quantidade informada
+- Cálculo do total do pedido utilizando `Decimal` para representar valores monetários
+- Verificação da disponibilidade de estoque de todos os itens antes de realizar qualquer baixa
+- Atualização do estoque após a validação dos itens do pedido
 
-**Observação:** o método `processar_pagamento()` não realiza uma cobrança ou integração com serviço de pagamento. Ele verifica se há estoque suficiente para todos os itens e, se houver, efetua a baixa do estoque.
-
-## Testes
-
-Os testes unitários e de integração verificam o comportamento das classes `Cliente`, `Produto` e `Pedido`, incluindo validações, situações de erro e fluxos completos de pedidos.
+> **Observação:** o método `processar_pagamento()` não realiza uma cobrança nem se conecta a um serviço de pagamento. No estado atual do projeto, ele verifica se existe estoque suficiente para todos os itens e, se houver, realiza a baixa do estoque.
 
 ## Tecnologias e ferramentas
 
 - Python
-- pytest
-- pytest-cov
+- `Decimal` (módulo padrão `decimal`)
+- `pytest`
+- `pytest-cov`
 - Git e GitHub
 - Visual Studio Code
-- PostgreSQL (planejado para uma etapa futura)
 
-## Como executar os testes
+## Como configurar o ambiente
 
-Na pasta raiz do repositório, instale as dependências:
+Com o Python instalado, abra o terminal na pasta raiz do projeto e crie um ambiente virtual:
 
-```bash
+```powershell
+python -m venv .venv
+```
+
+Ative o ambiente virtual no Windows PowerShell:
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Instale as ferramentas utilizadas nos testes:
+
+```powershell
 python -m pip install pytest pytest-cov
 ```
 
-Execute todos os testes:
+## Como executar os testes
 
-```bash
+Execute todos os testes a partir da pasta raiz do repositório:
+
+```powershell
 python -m pytest
 ```
 
-Para gerar o relatório de cobertura de instruções:
+Para gerar um relatório de cobertura de instruções:
 
-```bash
+```powershell
 python -m pytest --cov=projeto_final --cov-report=term-missing
 ```
 
-Para incluir a cobertura de decisões (branches):
+Para incluir a cobertura de branches:
 
-```bash
+```powershell
 python -m pytest --cov=projeto_final --cov-branch --cov-report=term-missing
 ```
 
 ## Próximos passos
 
-- Implementar um CRUD
-- Persistir os dados com PostgreSQL
-- Ampliar as validações e o tratamento de erros
+- Ampliar os cenários de testes e as validações
+- Implementar operações CRUD
+- Persistir os dados utilizando PostgreSQL
+- Evoluir a organização e a arquitetura do projeto conforme avanço nos estudos
