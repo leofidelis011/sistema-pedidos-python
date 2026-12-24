@@ -53,11 +53,3 @@ class Pedido:
 
         if not encontrado:
             raise ValueError("Produto não encontrado")
-
-preco = Decimal("0.10")
-quantidade = 3
-
-resultado = preco * quantidade
-
-print(resultado)
-print(type(resultado))
