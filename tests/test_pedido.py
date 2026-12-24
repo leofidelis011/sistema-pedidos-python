@@ -1,4 +1,5 @@
 
+from decimal import Decimal
 import pytest
 from projeto_final.produto import Produto
 from projeto_final.cliente import Cliente
@@ -51,7 +52,7 @@ def test_calcular_total():
     pedido1.adicionar_produto(mouse, 2)
     pedido1.adicionar_produto(teclado, 1)
 
-    assert pedido1.calcular_total() == 310
+    assert pedido1.calcular_total() == Decimal("310")
 
 def test_processar_pagamento():
     mouse = Produto("Logitech A02", 80, 10)

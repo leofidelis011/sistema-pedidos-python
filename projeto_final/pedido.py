@@ -1,4 +1,5 @@
 
+from decimal import Decimal
 from projeto_final.produto import Produto
 
 class Pedido:
@@ -25,7 +26,7 @@ class Pedido:
             self.produtos.append([produto, quantidade])
 
     def calcular_total(self):
-        total = 0
+        total = Decimal("0")
 
         for item in self.produtos:
             subtotal = item[0].preco * item[1]
@@ -52,3 +53,11 @@ class Pedido:
 
         if not encontrado:
             raise ValueError("Produto não encontrado")
+
+preco = Decimal("0.10")
+quantidade = 3
+
+resultado = preco * quantidade
+
+print(resultado)
+print(type(resultado))

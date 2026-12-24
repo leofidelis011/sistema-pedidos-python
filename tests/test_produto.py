@@ -77,3 +77,23 @@ def test_alterar_estoque_negativo():
         mouse.estoque = -5
 
     assert mouse.estoque == 10
+
+def test_preco_infinito():
+
+    with pytest.raises(ValueError):
+        mouse = Produto("Logitech A02", float("inf"), 10)
+
+def test_preco_infinito_negativo():
+
+    with pytest.raises(ValueError):
+        mouse = Produto("Logitech A02", float("-inf"), 10)
+
+def test_preco_nan():
+
+    with pytest.raises(ValueError):
+        mouse = Produto("Logitech A02", float("nan"), 10)
+
+def test_preco_string():
+
+    with pytest.raises(ValueError):
+        mouse = Produto("Logitech A02", "abc", 10)

@@ -1,3 +1,6 @@
+
+from decimal import Decimal, InvalidOperation
+
 class Produto:
     def __init__(self, nome, preco, estoque):
         self.nome = nome
@@ -10,8 +13,15 @@ class Produto:
 
     @preco.setter
     def preco(self, novo_preco):
+        try:
+            novo_preco = Decimal(str(novo_preco))
+        except InvalidOperation as erro:
+            raise ValueError("Apenas números!") from erro
+        if not novo_preco.is_finite():
+            raise ValueError("O preço deve ser finito!")
         if novo_preco <= 0:
             raise ValueError("O preço deve ser maior que zero!")
+                
         self._preco = novo_preco
 
     @property
