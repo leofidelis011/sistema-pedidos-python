@@ -3,13 +3,10 @@ from decimal import Decimal
 import pytest
 from projeto_final.cliente import Cliente
 from projeto_final.pedido import Pedido
-from projeto_final.produto import Produto
 
-def test_fluxo_completo_pedido():
-    
+def test_fluxo_completo_pedido(mouse):
+
     cliente1 = Cliente("Manuela Bianchi", "11999934599", "manub1anchs@mail")
-
-    mouse = Produto("Logitech A02", 80, 10)
 
     pedido1 = Pedido(cliente1)
     pedido1.adicionar_produto(mouse, 2)
@@ -21,11 +18,8 @@ def test_fluxo_completo_pedido():
     assert pedido1.cliente is cliente1
     assert mouse.estoque == 8
 
-def test_fluxo_completo_multiplos_produtos():
+def test_fluxo_completo_multiplos_produtos(mouse, teclado):
     cliente = Cliente("Makarov", "119934782096", "makrvs@mail.com")
-
-    mouse = Produto("Logitech A02", 80, 10)
-    teclado = Produto("Shark X82 HE", 150, 5)
 
     pedido = Pedido(cliente)
 
@@ -39,11 +33,8 @@ def test_fluxo_completo_multiplos_produtos():
     assert mouse.estoque == 8
     assert teclado.estoque == 4
 
-def test_fluxo_completo_estoque_insuficiente():
+def test_fluxo_completo_estoque_insuficiente(mouse, teclado):
     cliente = Cliente("Makarov", "119934782096", "makrvs@mail.com")
-
-    mouse = Produto("Logitech A02", 80, 10)
-    teclado = Produto("Shark X82 HE", 150, 5)
 
     pedido = Pedido(cliente)
 
