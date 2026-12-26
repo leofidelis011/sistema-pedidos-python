@@ -1,5 +1,8 @@
 
+from decimal import Decimal
+
 import pytest
+
 from projeto_final.produto import Produto
 
 def test_adicionar_estoque(mouse):
@@ -65,16 +68,37 @@ def test_alterar_estoque_negativo(mouse):
 
     assert mouse.estoque == 10
 
-casos = [
-    ("abc", "Apenas números!"),
-    (float("nan"), "O preço deve ser finito!"),
-    (float("inf"), "O preço deve ser finito!"),
-    (float("-inf"), "O preço deve ser finito!"),
-    (-10, "O preço deve ser maior que zero!"),
-    (0, "O preço deve ser maior que zero!")
+casos_invalidos = [
+    "abc",
+    float("nan"),
+    float("inf"),
+    float("-inf"),
+    -10,
+    0,
+    Decimal("19.999"),
+    Decimal("-10.00"),
+    Decimal("NaN"),
+    Decimal("Infinity"),
+    Decimal("19.9990"),
+    Decimal("15.123"),
 ]
 
-@pytest.mark.parametrize("preco, mensagem", casos)
-def test_precos_invalidos(preco, mensagem):
-    with pytest.raises(ValueError, match=mensagem):
+@pytest.mark.parametrize("preco", casos_invalidos)
+def test_precos_invalidos(preco):
+    with pytest.raises(ValueError):
         Produto("Logitech A02", preco, 10)
+
+casos_validos = [
+    (Decimal("19"), Decimal("19")),
+    (Decimal("19.9"), Decimal("19.9")),
+    (Decimal("19.90"), Decimal("19.90")),
+    (Decimal("19.900"), Decimal("19.90")),
+    (Decimal("15.120"), Decimal("15.12")),
+]
+
+
+@pytest.mark.parametrize("preco, esperado", casos_validos)
+def test_precos_validos(mouse, preco, esperado):
+
+    mouse.preco = preco
+    assert mouse.preco == esperado

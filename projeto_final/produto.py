@@ -21,7 +21,9 @@ class Produto:
             raise ValueError("O preço deve ser finito!")
         if novo_preco <= 0:
             raise ValueError("O preço deve ser maior que zero!")
-                
+        novo_preco_convertido = novo_preco.quantize(Decimal("0.01"))
+        if novo_preco != novo_preco_convertido:
+            raise ValueError("Valor excede a precisão máxima de 2 números decimais!")
         self._preco = novo_preco
 
     @property
