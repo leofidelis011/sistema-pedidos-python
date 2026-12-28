@@ -1,4 +1,5 @@
 
+from unittest.mock import patch
 from decimal import Decimal
 import pytest
 from projeto_final.cliente import Cliente
@@ -193,3 +194,21 @@ def test_pagamento_duplicado(teclado):
 
     assert pedido.status == "pago"
     assert teclado.estoque == 3
+
+def test_rollback_pagamento(teclado, monitor, mouse):
+
+    cliente = Cliente("Fidelis", "11032780389", "leoVI123@mail.com")
+    pedido = Pedido(cliente)
+
+    pedido.adicionar_produto(teclado, 1)
+    pedido.adicionar_produto(monitor, 1)
+    pedido.adicionar_produto(mouse, 1)
+
+    with patch.object(monitor, "remover_estoque", side_effect=RuntimeError("falha inesperada")):
+        with pytest.raises(RuntimeError):
+            pedido.processar_pagamento()
+
+        assert teclado.estoque == 5
+        assert monitor.estoque == 8
+        assert mouse.estoque == 10
+        assert pedido.status == "pendente"

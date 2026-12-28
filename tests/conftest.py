@@ -12,3 +12,7 @@ def teclado():
 @pytest.fixture
 def cabo():
     return Produto("HDMI", 10, 3)
+
+@pytest.fixture
+def monitor():
+    return Produto("AOC AGON 144Hz", 850, 8)

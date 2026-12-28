@@ -36,15 +36,22 @@ class Pedido:
         return total
 
     def processar_pagamento(self):
+        baixa = []
+
         if self.status == "pago":
             raise ValueError("Esse pedido já foi pago")
         for item in self.produtos:
             if item[0].estoque < item[1]:
                 raise ValueError("Estoque insuficiente!")
-
-        for item in self.produtos:
-            item[0].remover_estoque(item[1])
-        self.status = "pago"
+        try:
+            for item in self.produtos:
+                item[0].remover_estoque(item[1])
+                baixa.append((item[0], item[1]))
+            self.status = "pago"
+        except Exception:
+            for item in baixa:
+                item[0].adicionar_estoque(item[1])
+            raise
 
     def remover_produto(self, produto):
         encontrado = False
