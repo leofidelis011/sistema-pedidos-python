@@ -70,6 +70,7 @@ def test_processar_pagamento_estoque_insuficiente(mouse):
         pedido1.processar_pagamento()
 
     assert mouse.estoque == 10
+    assert pedido1.status == "pendente"
 
 def test_remover_produto(mouse):
 
@@ -151,3 +152,44 @@ def test_calcular_total_com_multiplos_produtos_e_centavos(mouse, teclado, cabo):
     pedido1.adicionar_produto(cabo, 1)
 
     assert pedido1.calcular_total() == Decimal("0.60")
+
+def test_pedido_criado(mouse):
+
+    cliente = Cliente("Fidelis", "11032780389", "leoVI123@mail.com")
+    pedido = Pedido(cliente)
+
+    assert pedido.status == "pendente"
+
+    pedido.adicionar_produto(mouse, 2)
+
+    assert pedido.status == "pendente"
+
+def test_pagamento_concluido(mouse):
+    
+    cliente = Cliente("Fidelis", "11032780389", "leoVI123@mail.com")
+    pedido = Pedido(cliente)
+
+    pedido.adicionar_produto(mouse, 2)
+
+    pedido.processar_pagamento()
+
+    assert pedido.status == "pago"
+    assert mouse.estoque == 8
+
+def test_pagamento_duplicado(teclado):
+
+    cliente = Cliente("Fidelis", "11032780389", "leoVI123@mail.com")
+    pedido = Pedido(cliente)
+
+    pedido.adicionar_produto(teclado, 2)
+
+    pedido.processar_pagamento()
+
+    assert pedido.status == "pago"
+    assert teclado.estoque == 3
+
+    with pytest.raises(ValueError):
+        pedido.processar_pagamento()
+
+    assert pedido.status == "pago"
+    assert teclado.estoque == 3

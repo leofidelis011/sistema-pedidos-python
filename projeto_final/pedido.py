@@ -6,6 +6,7 @@ class Pedido:
     def __init__(self, cliente):
         self.cliente = cliente 
         self.produtos = []
+        self.status = "pendente"
 
     def adicionar_produto(self, produto, quantidade):
         encontrado = False
@@ -35,12 +36,15 @@ class Pedido:
         return total
 
     def processar_pagamento(self):
+        if self.status == "pago":
+            raise ValueError("Esse pedido já foi pago")
         for item in self.produtos:
             if item[0].estoque < item[1]:
                 raise ValueError("Estoque insuficiente!")
 
         for item in self.produtos:
             item[0].remover_estoque(item[1])
+        self.status = "pago"
 
     def remover_produto(self, produto):
         encontrado = False
