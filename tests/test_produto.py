@@ -102,3 +102,41 @@ def test_precos_validos(mouse, preco, esperado):
 
     mouse.preco = preco
     assert mouse.preco == esperado
+
+tipos_invalidos_estoque = [
+    "10",
+    10.5,
+    True,
+]
+@pytest.mark.parametrize("estoque", tipos_invalidos_estoque)
+def test_criacao_do_produto(estoque):
+
+    with pytest.raises(TypeError):
+        Produto("Mouse", 80, estoque)
+
+@pytest.mark.parametrize("estoque", tipos_invalidos_estoque)
+def test_alteracao_pelo_setter(estoque):
+
+    mouse = Produto("Mouse", 80, 10)
+    with pytest.raises(TypeError):
+        mouse.estoque = estoque
+
+    assert mouse.estoque == 10
+
+@pytest.mark.parametrize("estoque", tipos_invalidos_estoque)
+def test_adicionar_estoque(estoque):
+
+    mouse = Produto("Mouse", 80, 10)
+    with pytest.raises(TypeError):
+        mouse.adicionar_estoque(estoque)
+
+    assert mouse.estoque == 10
+
+@pytest.mark.parametrize("estoque", tipos_invalidos_estoque)
+def test_remover_estoque(estoque):
+
+    mouse = Produto("Mouse", 80, 10)
+    with pytest.raises(TypeError):
+        mouse.remover_estoque(estoque)
+
+    assert mouse.estoque == 10
