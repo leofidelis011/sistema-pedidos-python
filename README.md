@@ -1,19 +1,63 @@
-# Estudos de POO com Python
+# Sistema de Pedidos em Python
 
-Este repositório reúne exercícios e um projeto prático desenvolvidos durante meus estudos de Python, com foco em Programação Orientada a Objetos (POO), organização de código, validação de dados e testes automatizados.
+Projeto desenvolvido durante meus estudos de Python e Programação Orientada a Objetos (POO), com o objetivo de construir gradualmente um sistema de gerenciamento de pedidos.
 
-O sistema de pedidos é um projeto didático para aplicar os conceitos estudados. Não é uma aplicação comercial nem está pronto para uso em produção. O código evolui conforme avanço nos estudos.
+O projeto é utilizado para praticar conceitos de programação, organização de código, regras de negócio, validação de dados e testes automatizados.
+
+**Status:** em desenvolvimento.
+
+> Este é um projeto educacional. Não é uma aplicação comercial nem está pronto para uso em produção.
+
+## Funcionalidades implementadas
+
+### Clientes
+
+- Criação de clientes.
+- Validação de objetos utilizados na criação de pedidos.
+
+### Produtos
+
+- Cadastro de produtos com validação de preço e estoque.
+- Controle de estoque.
+- Adição e remoção de unidades.
+- Validação de tipos e valores.
+- Utilização de `Decimal` para representar valores monetários.
+
+### Pedidos
+
+- Criação de pedidos associados a clientes.
+- Adição e remoção de produtos.
+- Soma de quantidades quando um produto já existe no pedido.
+- Cálculo do valor total.
+- Controle de estado do pedido (`pendente` e `pago`).
+- Bloqueio de alterações em pedidos já pagos.
+- Verificação de estoque antes do processamento.
+- Rollback do estoque em caso de falha durante o processamento.
+- Congelamento dos preços no momento da confirmação do pagamento.
+
+> O método `processar_pagamento()` não realiza uma cobrança financeira. Atualmente, ele valida a disponibilidade de estoque, efetua a baixa e altera o estado do pedido.
+
+## Tecnologias e ferramentas
+
+- Python
+- Programação Orientada a Objetos (POO)
+- `Decimal`
+- `pytest`
+- `pytest-cov`
+- Git e GitHub
+- Visual Studio Code
 
 ## Estrutura do projeto
 
 ```text
 sistema-pedidos-python/
-├── exercicios/                 # exercícios práticos de Python e POO
-├── projeto_final/              # classes do sistema de pedidos
+├── exercicios/
+├── projeto_final/
 │   ├── cliente.py
 │   ├── pedido.py
 │   └── produto.py
-├── tests/                      # testes unitários e de integração
+├── tests/
+│   ├── conftest.py
 │   ├── test_cliente.py
 │   ├── test_integracao.py
 │   ├── test_pedido.py
@@ -22,47 +66,23 @@ sistema-pedidos-python/
 └── README.md
 ```
 
-## Conceitos estudados
+## Configuração do ambiente
 
-- Classes, objetos e construtores (`__init__`)
-- Encapsulamento com atributos, `@property` e setters
-- Composição entre classes
-- Herança e classes abstratas
-- Métodos especiais
-- Validação de dados e tratamento de exceções
-- Precisão numérica com `Decimal` (diferença para `float`)
-- Testes automatizados com `pytest`
-- Parametrização de testes com `@pytest.mark.parametrize`
-- Cobertura de testes: Statement Coverage e Branch Coverage
+Clone o repositório:
 
-## Funcionalidades implementadas
+```bash
+git clone https://github.com/leofidelis011/sistema-pedidos-python.git
+```
 
-- Criação e atualização de clientes
-- Criação de produtos com validação de preço e estoque
-- Adição de produtos a um pedido
-- Soma das quantidades quando o mesmo produto é adicionado novamente ao pedido
-- Remoção de produtos do pedido
-- Validação do tipo de produto e da quantidade informada
-- Cálculo do total do pedido utilizando `Decimal` para representar valores monetários
-- Verificação da disponibilidade de estoque de todos os itens antes de realizar qualquer baixa
-- Atualização do estoque após a validação dos itens do pedido
+Entre na pasta:
 
-> **Observação:** o método `processar_pagamento()` não realiza uma cobrança nem se conecta a um serviço de pagamento. No estado atual do projeto, ele verifica se existe estoque suficiente para todos os itens e, se houver, realiza a baixa do estoque.
+```bash
+cd sistema-pedidos-python
+```
 
-## Tecnologias e ferramentas
+Crie um ambiente virtual:
 
-- Python
-- `Decimal` (módulo padrão `decimal`)
-- `pytest`
-- `pytest-cov`
-- Git e GitHub
-- Visual Studio Code
-
-## Como configurar o ambiente
-
-Com o Python instalado, abra o terminal na pasta raiz do projeto e crie um ambiente virtual:
-
-```powershell
+```bash
 python -m venv .venv
 ```
 
@@ -72,35 +92,60 @@ Ative o ambiente virtual no Windows PowerShell:
 .\.venv\Scripts\Activate.ps1
 ```
 
-Instale as ferramentas utilizadas nos testes:
+Instale as ferramentas de teste:
 
-```powershell
+```bash
 python -m pip install pytest pytest-cov
 ```
 
-## Como executar os testes
+## Executando os testes
 
-Execute todos os testes a partir da pasta raiz do repositório:
+Para executar toda a suíte:
 
-```powershell
+```bash
 python -m pytest
 ```
 
-Para gerar um relatório de cobertura de instruções:
+Para verificar a cobertura de código:
 
-```powershell
+```bash
 python -m pytest --cov=projeto_final --cov-report=term-missing
 ```
 
 Para incluir a cobertura de branches:
 
-```powershell
+```bash
 python -m pytest --cov=projeto_final --cov-branch --cov-report=term-missing
 ```
 
+## Conceitos praticados
+
+- Classes, objetos e construtores.
+- Encapsulamento com `@property` e setters.
+- Composição entre objetos.
+- Herança e classes abstratas.
+- Métodos especiais.
+- Validação de dados e tratamento de exceções.
+- Precisão monetária com `Decimal`.
+- Regras de negócio.
+- Gerenciamento de estado.
+- Tratamento de falhas e rollback.
+- Testes unitários e de integração.
+- Testes parametrizados com `pytest.mark.parametrize`.
+
 ## Próximos passos
 
-- Ampliar os cenários de testes e as validações
-- Implementar operações CRUD
-- Persistir os dados utilizando PostgreSQL
-- Evoluir a organização e a arquitetura do projeto conforme avanço nos estudos
+O projeto continuará evoluindo para se aproximar de uma aplicação backend real.
+
+- [X] Revisar e consolidar os testes de estoque.
+- [ ] Implementar persistência com PostgreSQL.
+- [ ] Integrar Python ao banco de dados utilizando `psycopg`.
+- [ ] Trabalhar com relacionamentos e transações SQL.
+- [ ] Desenvolver uma API REST utilizando FastAPI.
+- [ ] Implementar validações e tratamento de requisições HTTP.
+- [ ] Estudar autenticação e autorização.
+- [ ] Containerizar a aplicação com Docker.
+
+---
+
+Projeto de estudos desenvolvido por [leofidelis011](https://github.com/leofidelis011).
