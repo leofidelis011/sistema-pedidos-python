@@ -212,3 +212,62 @@ def test_rollback_pagamento(teclado, monitor, mouse):
         assert monitor.estoque == 8
         assert mouse.estoque == 10
         assert pedido.status == "pendente"
+        assert all(item[2] is None for item in pedido.produtos)
+
+def test_adicionar_produto_pedido_pago(mouse, teclado):
+    cliente = Cliente("Fidelis", "11032780389", "leoVI123@mail.com")
+    pedido = Pedido(cliente)
+
+    pedido.adicionar_produto(mouse, 1)
+    pedido.processar_pagamento()
+    with pytest.raises(ValueError):
+        pedido.adicionar_produto(teclado, 2)
+
+    assert len(pedido.produtos) == 1
+    assert pedido.produtos[0][0] is mouse
+    assert pedido.produtos[0][1] == 1
+    assert pedido.status == "pago"
+
+def test_processar_pagamento_pedido_vazio():
+    cliente = Cliente("Leonardo", "12345678900", "leo@email.com")
+    pedido = Pedido(cliente)
+
+    with pytest.raises(ValueError):
+        pedido.processar_pagamento()
+
+    assert pedido.status == "pendente"
+
+def test_criar_pedido_cliente_invalido():
+    with pytest.raises(TypeError):
+        Pedido("Fidelis")
+
+def test_remover_produto_pedido_pago(mouse):
+    cliente = Cliente("Tim Maia", "11032780389", "leoVI123@mail.com")
+    pedido = Pedido(cliente)
+
+    pedido.adicionar_produto(mouse, 1)
+    pedido.processar_pagamento()
+    with pytest.raises(ValueError):
+        pedido.remover_produto(mouse)
+    assert pedido.produtos[0][0] is mouse
+    assert pedido.produtos[0][1] == 1
+    assert pedido.status == "pago"
+
+def test_pedido_pendente(mouse):
+    cliente = Cliente("Fidelis", "11032780389", "leoVI123@mail.com")
+    pedido = Pedido(cliente)
+    mouse.preco = 100
+    pedido.adicionar_produto(mouse, 1)
+    mouse.preco = 120
+    assert pedido.calcular_total() == 120
+    assert pedido.produtos[0][2] is None
+
+def test_pedido_pago(mouse):
+    cliente = Cliente("Fidelis", "11032780389", "leoVI123@mail.com")
+    pedido = Pedido(cliente)
+    mouse.preco = 100
+    pedido.adicionar_produto(mouse, 1)
+    pedido.processar_pagamento()
+    mouse.preco = 120
+    assert pedido.calcular_total() == 100
+    assert pedido.produtos[0][2] == Decimal("100")
